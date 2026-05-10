@@ -1,0 +1,91 @@
+PlayerHUD
+{
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	// background-color: #444;
+	justify-content: center;
+	// align-items: center;
+	// font-weight: bold;
+	border-radius: 20px;
+	// pointer-events: none;
+	pointer-events: auto;
+
+	.title
+	{
+		font-size: 25px;
+		font-family: Poppins;
+		color: #fff;
+	}
+
+	> .healthbars 
+	{
+		position: absolute;
+		bottom: 32px;
+		left: 32px;
+		flex-direction: column;
+		gap: 8px;
+
+		> .healthbar{
+			width: 300px;
+			height: 64px;
+			background-color: rgb(87, 87, 87);
+			padding: 8px;
+
+			>.inner{
+				background-color: black;
+				flex-grow: 1;
+				>.fill{
+					height: 100%;
+					background-color: red;
+				}
+
+				> p{
+					position: absolute;
+					top: 20%;
+					left: 50%;
+					transform: translate(-50%,-50%);
+					color: #fff;
+					font-size: 24px;
+					font-weight: bold;
+				}
+
+			}
+			&.armor{
+				height: 32px;
+				>.inner{
+					>.fill{
+						background-color: blue;
+					}
+				}
+			}
+		}
+	}
+
+	> .hotbar{
+		position: absolute;
+		bottom: 32px;
+		width: 100%;
+		z-index: 1;
+		gap: 8px;
+		justify-content: center;
+		align-items: flex-end;
+		
+
+		>.slot{
+			width: 92px;
+			height: 92px;
+			background-color: rgb(48, 48, 48);
+			border-radius: 8px;
+			transition: all 0.2s ease;
+
+			&.active{
+				background-color: rgb(163, 163, 163);
+				width: 128px;
+				height: 128px;
+			}
+		}
+	}
+}

@@ -1,0 +1,77 @@
+@using Sandbox;
+@using Sandbox.UI;
+@inherits PanelComponent
+@namespace Sandbox
+@using System;
+
+<root>
+	<div class="title">@MyStringValue</div>
+
+	<div class="healthbars">
+
+		<div class="healthbar">
+			<div class="inner">
+				<div class="fill" style="width: @(PlayerInfo.Health / PlayerInfo.MaxHealth * 100f)%"></div>
+				<p> @PlayerInfo.Health </p>
+			</div>
+		</div>
+
+		<div class="healthbar armor">
+			<div class="inner">
+				<div class="fill" @ref="ArmorFill"></div>
+			</div>
+		</div>
+
+	</div>
+
+	<div class="hotbar">
+		@* Player.Slots *@
+		@for(int i=0; i < 9; i++){
+			<div class="slot @((PlayerInfo.ActiveSlot == i) ? "active" : "")">
+				@* <img src="" /> *@
+				<p>0</p>
+			</div>
+		}
+	</div>
+
+</root>
+
+@code
+{
+	[Property] PlayerInfo PlayerInfo {get;set;}
+	[Property, TextArea] public string MyStringValue { get; set; } = "Hello World!";
+	Panel ArmorFill {get;set;}
+
+	public int ActiveSlot = 0;
+	public int Slots => 9;
+
+	protected override void OnUpdate()
+	{
+		// If this component isn't owned by our local player, we don't process input.
+    if ( IsProxy )
+      return;
+
+		if(ArmorFill !=null && PlayerInfo != null){
+			ArmorFill.Style.Width = Length.Percent(PlayerInfo.Armor / PlayerInfo.MaxArmor * 100f);
+		}
+		// @* Input.MouseWheel; *@
+		// does not work here for UI.
+		//if(Input.MouseWheel.y != 0){
+			//ActiveSlot = (ActiveSlot + Math.Sign(MouseWheel.y)) & Slots;
+		//}
+
+
+	}
+
+	// only works when there is pointer-event:all;
+	//protected override void OnMouseWheel( Vector2 wheelDelta )
+	//{
+		//base.OnMouseWheel( wheelDelta ); // optional
+		//Log.Info( $"Scrolled: {wheelDelta.y}" );
+	//}
+
+	/// <summary>
+	/// the hash determines if the system should be rebuilt. If it changes, it will be rebuilt
+	/// </summary>
+	protected override int BuildHash() => System.HashCode.Combine( MyStringValue, PlayerInfo.Health, PlayerInfo.MaxHealth, PlayerInfo.ActiveSlot );
+}
